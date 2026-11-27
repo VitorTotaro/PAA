@@ -1,0 +1,17 @@
+# Binarios compilados
+quicksort_exp
+quicksort_exp.exe
+*.o
+*.obj
+*.pdb
+*.ilk
+
+# Cache Python
+__pycache__/
+*.pyc
+.venv/
+
+# Arquivos temporarios
+*.tmp
+.DS_Store
+Thumbs.db
