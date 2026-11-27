@@ -1,0 +1,76 @@
+% sbc-template.sty - Estilo compativel com o modelo de artigos da SBC
+% Baseado nas instrucoes oficiais da Sociedade Brasileira de Computacao (SBC)
+% (Jomi Hubner & Rafael Bordini)
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sbc-template}[2018/12/12 SBC Conferences Template]
+
+\RequirePackage{times}
+\RequirePackage[a4paper,top=3.5cm,bottom=2.5cm,left=3.0cm,right=3.0cm]{geometry}
+
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{6pt}
+
+\renewcommand{\normalsize}{\fontsize{12}{14.4}\selectfont}
+\renewcommand{\small}{\fontsize{10}{12}\selectfont}
+\renewcommand{\footnotesize}{\fontsize{10}{12}\selectfont}
+
+% Titulo, autores e endereco no padrao SBC
+\providecommand{\inst}[1]{$^{#1}$}
+\def\@address{}
+\newcommand{\address}[1]{\def\@address{#1}}
+
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\fontsize{16}{19}\bfseries \@title \par}
+    \vskip 1.0em
+    {\fontsize{12}{14.4}\bfseries \@author \par}
+    \vskip 0.6em
+    {\fontsize{12}{14.4}\itshape \@address \par}
+  \end{center}
+  \vskip 1.2em
+}
+
+% Secoes e subsecoes no padrao SBC
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-14pt \@plus -2pt \@minus -2pt}%
+  {6pt \@plus 2pt}%
+  {\normalfont\fontsize{13}{15.6}\bfseries}}
+
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-10pt \@plus -2pt \@minus -2pt}%
+  {4pt \@plus 2pt}%
+  {\normalfont\fontsize{12}{14.4}\bfseries}}
+
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-8pt \@plus -2pt \@minus -2pt}%
+  {3pt \@plus 2pt}%
+  {\normalfont\fontsize{12}{14.4}\bfseries\itshape}}
+
+% Ambientes Abstract e Resumo (recuo 0.8cm, italico)
+\renewenvironment{abstract}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{0.8cm}%
+    \setlength{\rightmargin}{0.8cm}%
+    \setlength{\parsep}{0pt}%
+  }\item\relax
+  \noindent\textbf{\textit{Abstract.}} \itshape
+}{%
+  \end{list}\vspace{6pt}
+}
+
+\newenvironment{resumo}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{0.8cm}%
+    \setlength{\rightmargin}{0.8cm}%
+    \setlength{\parsep}{0pt}%
+  }\item\relax
+  \noindent\textbf{\textit{Resumo.}} \itshape
+}{%
+  \end{list}\vspace{6pt}
+}
+
+% Legendas centralizadas em 10pt negrito (padrao SBC)
+\RequirePackage[font={small,bf},justification=centering]{caption}
+
+\pagestyle{empty}
